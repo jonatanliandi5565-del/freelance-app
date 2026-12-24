@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance App - Kerjakan Tugas dan Dapatkan Penghasilan</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#f0fdf4',
+              soft: '#dcfce7',
+              light: '#bbf7d0',
+              primary: '#16a34a',
+              dark: '#15803d',
+              deep: '#14532d',
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(22, 163, 74, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
+            card: '0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03)',
+            glow: '0 12px 28px -6px rgba(22, 163, 74, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f0fdf4;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Animasi Melayang Halus untuk Floating Badge */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(8px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatDelayed 5s ease-in-out infinite 0.8s;
+    }
+
+    /* Animasi Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efek Pulse Titik Hijau Aktif */
+    .pulse-dot {
+      position: relative;
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #16a34a;
+      animation: pingSoft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+      opacity: 0.7;
+    }
+    @keyframes pingSoft {
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* Scrollbar Halus */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f0fdf4; }
+    ::-webkit-scrollbar-thumb { background: #bbf7d0; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #16a34a; }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-soft selection:text-brand-deep">
+
+  <!-- ==================== 1. HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full transition-all duration-300 bg-brand-bg/90 backdrop-blur-md border-b border-brand-soft/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo SVG: HP hijau dengan huruf F, daun, dan centang -->
+        <a href="#beranda" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-white border border-brand-light/70 flex items-center justify-center shadow-soft transition-transform duration-300 group-hover:scale-105">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="6" width="28" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+              <rect x="29" y="10" width="10" height="3" rx="1.5" fill="#15803d"/>
+              <path d="M12 22C12 17.5817 15.5817 14 20 14H36L32 22H21V28H31L27 35H21V46L12 42V22Z" fill="url(#logoGradNav)"/>
+              <path d="M27 38L34 45L51 24C52 34 46 46 34 50L25 41L27 38Z" fill="#16a34a" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="logoGradNav" x1="12" y1="14" x2="36" y2="46" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#16a34a"/>
+                  <stop offset="1" stop-color="#14532d"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="font-extrabold text-xl tracking-tight text-brand-deep">
+            Freelance<span class="text-brand-primary"> App</span>
+          </span>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium text-slate-600">
+          <a href="#beranda" class="hover:text-brand-primary transition-colors">Beranda</a>
+          <a href="#tugas" class="hover:text-brand-primary transition-colors">Tugas</a>
+          <a href="#invite" class="hover:text-brand-primary transition-colors">Invite Teman</a>
+          <a href="#cara-kerja" class="hover:text-brand-primary transition-colors">Cara Kerja</a>
+          <button type="button" onclick="openAuthModal('login')" class="text-brand-deep font-semibold hover:text-brand-primary transition-colors">
+            Masuk
+          </button>
+        </nav>
+
+        <!-- Tombol CTA Desktop -->
+        <div class="hidden md:flex items-center">
+          <button type="button" onclick="openDownloadModal()" class="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-glow transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download App
+          </button>
+        </div>
+
+        <!-- Hamburger Menu Mobile -->
+        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-white border border-brand-soft text-brand-deep shadow-sm hover:bg-brand-soft/60 transition">
+          <svg id="menuIconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-brand-soft shadow-lg">
+      <div class="px-4 py-4 space-y-2 text-sm font-medium">
+        <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-brand-bg hover:text-brand-primary transition">Beranda</a>
+        <a href="#tugas" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-brand-bg hover:text-brand-primary transition">Tugas</a>
+        <a href="#invite" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-brand-bg hover:text-brand-primary transition">Invite Teman</a>
+        <a href="#cara-kerja" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-brand-bg hover:text-brand-primary transition">Cara Kerja</a>
+        <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+          <button type="button" onclick="openAuthModal('login'); toggleMobileMenu();" class="w-full py-2.5 rounded-xl border border-brand-primary text-brand-primary font-semibold hover:bg-brand-bg transition">
+            Masuk / Daftar
+          </button>
+          <button type="button" onclick="openDownloadModal(); toggleMobileMenu();" class="w-full py-3 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-semibold shadow-glow flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download App
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="beranda" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-soft/70 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-emerald-200/40 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Kolom Kiri -->
+        <div class="lg:col-span-6 text-center lg:text-left reveal visible">
+          <div class="inline-flex items-center gap-2.5 bg-white border border-brand-light/80 shadow-sm px-4 py-1.5 rounded-full mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-primary pulse-dot"></span>
+            <span class="text-xs sm:text-sm font-semibold text-brand-deep">Platform Tugas Online Terpercaya</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-5">
+            Bergabung Bersama Kami, Kerjakan Tugas dan
+            <span class="text-brand-primary">Dapatkan Penghasilan</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+            Hanya modal HP saja. Tidak perlu pengalaman. Tidak perlu modal besar.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+            <button type="button" onclick="openDownloadModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-primary hover:bg-brand-dark text-white font-semibold px-7 py-3.5 rounded-full shadow-glow transition-all duration-200 hover:-translate-y-0.5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download App
+            </button>
+            <a href="#tugas" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border-2 border-brand-primary text-brand-primary hover:bg-brand-soft/60 font-semibold px-7 py-3 rounded-full transition-all duration-200">
+              Lihat Tugas
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>50.000+ Pengguna Aktif</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Pencairan Cepat 24 Jam</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Gratis Daftar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Ilustrasi Mockup HP + Floating Badges -->
+        <div class="lg:col-span-6 flex justify-center items-center relative mt-4 lg:mt-0 reveal visible">
+          <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-brand-soft to-emerald-100 border border-brand-light/50 -z-0"></div>
+
+          <!-- Floating Badge 1 -->
+          <div class="animate-float-slow absolute z-20 -left-1 sm:left-4 lg:left-2 top-10 sm:top-16 bg-white rounded-2xl p-3 sm:p-3.5 shadow-soft border border-brand-soft flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-soft flex items-center justify-center text-brand-primary shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                <polyline points="17 6 23 6 23 12"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-medium text-slate-500 leading-none mb-1">Status Penarikan</p>
+              <p class="text-sm font-extrabold text-brand-primary leading-none">+Rp 140.000 Cair</p>
+            </div>
+          </div>
+
+          <!-- Floating Badge 2 -->
+          <div class="animate-float-delayed absolute z-20 -right-1 sm:right-4 lg:right-0 bottom-12 sm:bottom-16 bg-white rounded-2xl p-3 sm:p-3.5 shadow-soft border border-brand-soft flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <line x1="19" y1="8" x2="19" y2="14"/>
+                <line x1="22" y1="11" x2="16" y2="11"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-medium text-slate-500 leading-none mb-1">Bonus Referral</p>
+              <p class="text-sm font-extrabold text-brand-deep leading-none">Rp 300.000</p>
+            </div>
+          </div>
+
+          <!-- Frame Smartphone -->
+          <div class="relative z-10 w-[290px] sm:w-[310px] rounded-[2.75rem] bg-slate-900 p-3 shadow-2xl border-4 border-slate-800">
+            <div class="w-28 h-5 bg-slate-900 rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2">
+              <span class="w-10 h-1 rounded-full bg-slate-700"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+            </div>
+
+            <div class="bg-brand-bg rounded-[2.1rem] overflow-hidden min-h-[520px] flex flex-col">
+              <div class="bg-gradient-to-br from-brand-primary to-brand-dark text-white px-5 pt-9 pb-6 rounded-b-3xl shadow-md">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center">
+                      <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+                    </div>
+                    <span class="font-bold text-sm">Freelance App</span>
+                  </div>
+                  <div class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center relative">
+                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="w-2 h-2 bg-amber-300 rounded-full absolute top-1 right-1"></span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-emerald-100 mb-0.5">Total Saldo Anda</p>
+                <p class="text-2xl font-extrabold tracking-tight">Rp 700.000</p>
+                <div class="mt-3 flex items-center justify-between text-[11px] bg-white/15 rounded-xl px-3 py-2">
+                  <span>5 Tugas Selesai</span>
+                  <span class="font-bold text-emerald-100">Siap Cair &rarr;</span>
+                </div>
+              </div>
+
+              <div class="px-4 py-4 space-y-2.5 flex-1">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-brand-deep">Tugas Harian</span>
+                  <span class="text-[10px] font-semibold text-brand-primary">Hari Ini</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-3 shadow-sm border border-brand-soft flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-brand-soft text-brand-primary flex items-center justify-center">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">Ulasan Produk #1</p>
+                      <p class="text-[10px] text-slate-500">Rp 140.000</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold bg-brand-soft text-brand-dark px-2 py-1 rounded-full">Selesai</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-3 shadow-sm border border-brand-soft flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-brand-soft text-brand-primary flex items-center justify-center">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">Survei Singkat #2</p>
+                      <p class="text-[10px] text-slate-500">Rp 140.000</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold bg-brand-soft text-brand-dark px-2 py-1 rounded-full">Selesai</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-3 shadow-sm border border-emerald-200 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">Promosi Sosmed #6</p>
+                      <p class="text-[10px] text-brand-primary font-semibold">+Rp 140.000</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold bg-brand-primary text-white px-2.5 py-1 rounded-full">Tersedia</span>
+                </div>
+
+                <div class="bg-gradient-to-r from-brand-soft to-emerald-50 rounded-2xl p-3 border border-brand-light/70 mt-2">
+                  <p class="text-[11px] font-bold text-brand-deep mb-1">Bonus Undang Teman Aktif!</p>
+                  <p class="text-[10px] text-slate-600 mb-2">Dapatkan Rp 300.000 per teman</p>
+                  <a href="#invite" class="block text-center w-full py-1.5 rounded-xl bg-brand-primary text-white text-[11px] font-bold shadow-sm hover:bg-brand-dark transition">
+                    Klaim Bonus Sekarang
+                  </a>
+                </div>
+              </div>
+
+              <div class="py-2 flex justify-center bg-brand-bg">
+                <div class="w-24 h-1 rounded-full bg-slate-300"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SECTION KEUNGGULAN ==================== -->
+  <section class="py-16 sm:py-20 bg-white/70 border-y border-brand-soft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-soft px-3.5 py-1.5 rounded-full mb-3">
+          Kenapa Memilih Kami?
+        </span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">
+          Keunggulan <span class="text-brand-primary">Freelance App</span>
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Dirancang agar siapa saja bisa menghasilkan uang tambahan dengan mudah, aman, dan transparan langsung dari smartphone.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div class="reveal bg-white rounded-3xl p-6 shadow-card border border-brand-soft/80 hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-brand-soft text-brand-primary flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Modal HP Saja</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tidak perlu laptop atau perangkat mahal. Semua tugas dapat diselesaikan dengan cepat lewat smartphone Anda.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl p-6 shadow-card border border-brand-soft/80 hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-brand-soft text-brand-primary flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Bayaran Cepat</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Hasil tugas langsung masuk saldo dan dapat dicairkan ke rekening bank atau e-wallet tanpa menunggu lama.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl p-6 shadow-card border border-brand-soft/80 hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-brand-soft text-brand-primary flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Tugas Mudah</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Dilengkapi panduan langkah demi langkah yang jelas. Cocok untuk pemula tanpa perlu pengalaman kerja khusus.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl p-6 shadow-card border border-brand-soft/80 hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-brand-soft text-brand-primary flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Bonus Undang Teman</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ajak teman bergabung menggunakan kode referral Anda dan nikmati bonus Rp 300.000 per teman aktif.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SECTION DAFTAR BAYARAN ==================== -->
+  <section id="tugas" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-soft px-3.5 py-1.5 rounded-full mb-3">
+          Estimasi Penghasilan
+        </span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">
+          Daftar Bayaran <span class="text-brand-primary">Tugas Harian</span>
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Semakin banyak tugas yang Anda selesaikan, semakin besar penghasilan yang Anda terima. Klik kartu untuk melihat detail tugas.
+        </p>
+      </div>
+
+      <div id="pricingGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 reveal"></div>
+
+      <p class="text-center text-xs sm:text-sm text-slate-500 mt-8">
+        * Estimasi penghasilan dihitung berdasarkan penyelesaian tugas sesuai panduan yang berlaku di aplikasi.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SECTION INVITE TEMAN ==================== -->
+  <section id="invite" class="py-12 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-primary via-emerald-600 to-brand-dark text-white p-6 sm:p-10 lg:p-12 shadow-glow">
+        <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-emerald-300/20 blur-2xl"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 text-center lg:text-left">
+            <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-4">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Bonus Rp 300.000
+            </span>
+
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight mb-4">
+              Ajak Teman atau Masukkan Kode Undangan
+            </h2>
+
+            <p class="text-emerald-50 text-sm sm:text-base leading-relaxed mb-6">
+              Dapatkan bonus <strong>Rp 300.000</strong> dengan membagikan kode ke teman atau memasukkan kode undangan Anda.
+            </p>
+
+            <!-- Ilustrasi SVG -->
+            <svg class="w-full max-w-[260px] mx-auto lg:mx-0 h-auto drop-shadow-lg hidden sm:block" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M180 110L85 60M180 110L275 60M180 110L90 175M180 110L270 175" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-dasharray="6 6"/>
+              <circle cx="180" cy="110" r="46" fill="#ffffff"/>
+              <circle cx="180" cy="98" r="13" fill="#16a34a"/>
+              <path d="M156 134C156 121.5 166.7 114 180 114C193.3 114 204 121.5 204 134" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="85" cy="60" r="24" fill="#dcfce7"/>
+              <circle cx="85" cy="54" r="7" fill="#15803d"/>
+              <path d="M72 72C72 66 77.8 62 85 62C92.2 62 98 66 98 72" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="275" cy="60" r="24" fill="#dcfce7"/>
+              <circle cx="275" cy="54" r="7" fill="#15803d"/>
+              <path d="M262 72C262 66 267.8 62 275 62C282.2 62 288 66 288 72" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="90" cy="175" r="22" fill="#fef08a"/>
+              <text x="90" y="180" text-anchor="middle" fill="#854d0e" font-family="Inter, sans-serif" font-weight="800" font-size="14">Rp</text>
+              <circle cx="270" cy="175" r="22" fill="#fef08a"/>
+              <text x="270" y="181" text-anchor="middle" fill="#854d0e" font-family="Inter, sans-serif" font-weight="800" font-size="18">+</text>
+            </svg>
+          </div>
+
+          <!-- Kartu 2 Tab Interaktif -->
+          <div class="lg:col-span-7">
+            <div class="bg-white text-slate-900 rounded-3xl p-5 sm:p-8 shadow-2xl border border-brand-light/40">
+              <div class="grid grid-cols-2 bg-brand-bg p-1.5 rounded-2xl border border-brand-soft mb-6 gap-1.5">
+                <button id="inviteTabShare" type="button" onclick="switchInviteTab('share')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-brand-primary text-white shadow-sm transition-all">
+                  Bagikan ke Teman
+                </button>
+                <button id="inviteTabClaim" type="button" onclick="switchInviteTab('claim')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-brand-deep hover:bg-brand-soft/60 transition-all">
+                  Masukkan Kode
+                </button>
+              </div>
+
+              <!-- Panel 1: Bagikan ke Teman -->
+              <div id="invitePanelShare" class="space-y-4">
+                <div class="bg-brand-bg border-2 border-dashed border-brand-primary rounded-2xl p-5 text-center">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1">Kode Referral Anda</p>
+                  <p id="myReferralCode" class="text-2xl sm:text-3xl font-extrabold tracking-widest text-brand-deep mb-3">FREELANCE300</p>
+                  <button type="button" onclick="copyReferralCode()" class="inline-flex items-center gap-2 bg-white border border-brand-primary text-brand-primary hover:bg-brand-soft/60 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    Salin Kode
+                  </button>
+                </div>
+
+                <button type="button" onclick="shareToWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-sm sm:text-base shadow-glow flex items-center justify-center gap-2.5 transition hover:-translate-y-0.5">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  Bagikan ke WhatsApp
+                </button>
+              </div>
+
+              <!-- Panel 2: Masukkan Kode Undangan -->
+              <div id="invitePanelClaim" class="hidden">
+                <form id="claimCodeForm" onsubmit="submitInviteCode(event)" class="space-y-4">
+                  <div class="text-center mb-1">
+                    <p class="text-sm font-semibold text-slate-700">Punya kode undangan dari teman?</p>
+                    <p class="text-xs text-slate-500">Masukkan kode di bawah ini untuk klaim hadiah Rp 300.000.</p>
+                  </div>
+                  <div>
+                    <input
+                      id="inviteCodeInput"
+                      type="text"
+                      maxlength="20"
+                      placeholder="CONTOH: FREELANCE300"
+                      class="w-full px-4 py-3.5 rounded-2xl border-2 border-brand-light bg-brand-bg/50 focus:bg-white focus:border-brand-primary focus:ring-4 focus:ring-brand-soft outline-none text-center font-bold tracking-widest text-base text-brand-deep uppercase transition"
+                      required
+                    />
+                    <p id="claimCodeError" class="hidden text-xs font-semibold text-red-600 text-center mt-2"></p>
+                  </div>
+                  <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-sm sm:text-base shadow-glow transition hover:-translate-y-0.5">
+                    Klaim Rp 300.000
+                  </button>
+                </form>
+
+                <!-- Kartu Sukses + Hitung Mundur -->
+                <div id="claimCodeSuccess" class="hidden bg-brand-bg border border-emerald-300 rounded-2xl p-6 text-center">
+                  <div class="w-14 h-14 rounded-full bg-brand-primary text-white flex items-center justify-center mx-auto mb-3 shadow-glow">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-brand-deep mb-1.5">
+                    Kode Undangan Berhasil!
+                  </h3>
+                  <p class="text-sm text-slate-600 mb-5">
+                    Bonus <strong class="text-brand-primary">Rp 300.000</strong> sudah tersedia. Anda akan diarahkan otomatis ke aplikasi dalam
+                    <strong id="redirectCountdown" class="text-brand-deep">3</strong> detik.
+                  </p>
+                  <button type="button" onclick="redirectToApp()" class="w-full py-3.5 px-5 rounded-2xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-sm sm:text-base shadow-glow transition">
+                    Ambil Hadiah di Aplikasi
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SECTION CARA KERJA ==================== -->
+  <section id="cara-kerja" class="py-16 sm:py-24 bg-white/70 border-y border-brand-soft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-soft px-3.5 py-1.5 rounded-full mb-3">
+          Panduan Mudah
+        </span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">
+          Cara Kerja <span class="text-brand-primary">4 Langkah Sederhana</span>
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Mulai menghasilkan uang tambahan hari ini juga hanya dalam beberapa menit.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-brand-soft text-center hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+          <div class="w-9 h-9 rounded-full bg-brand-primary text-white font-extrabold text-sm flex items-center justify-center mx-auto mb-4 shadow-glow">1</div>
+          <div class="w-20 h-20 rounded-2xl bg-brand-bg mx-auto mb-5 flex items-center justify-center border border-brand-soft">
+            <svg class="w-11 h-11 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <path d="M12 7v6"/>
+              <polyline points="9 10 12 13 15 10"/>
+              <line x1="9" y1="18" x2="15" y2="18"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Download App</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Unduh dan pasang aplikasi Freelance App secara gratis langsung di HP Android Anda.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-brand-soft text-center hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+          <div class="w-9 h-9 rounded-full bg-brand-primary text-white font-extrabold text-sm flex items-center justify-center mx-auto mb-4 shadow-glow">2</div>
+          <div class="w-20 h-20 rounded-2xl bg-brand-bg mx-auto mb-5 flex items-center justify-center border border-brand-soft">
+            <svg class="w-11 h-11 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="8.5" cy="7" r="4"/>
+              <line x1="20" y1="8" x2="20" y2="14"/>
+              <line x1="23" y1="11" x2="17" y2="11"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Daftar Akun</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Buat akun baru menggunakan nomor HP aktif Anda hanya dalam waktu kurang dari 1 menit.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-brand-soft text-center hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+          <div class="w-9 h-9 rounded-full bg-brand-primary text-white font-extrabold text-sm flex items-center justify-center mx-auto mb-4 shadow-glow">3</div>
+          <div class="w-20 h-20 rounded-2xl bg-brand-bg mx-auto mb-5 flex items-center justify-center border border-brand-soft">
+            <svg class="w-11 h-11 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="M9 15l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Ambil Tugas</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Pilih tugas harian yang tersedia dan ikuti petunjuk mudah untuk menyelesaikannya.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-brand-soft text-center hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+          <div class="w-9 h-9 rounded-full bg-brand-primary text-white font-extrabold text-sm flex items-center justify-center mx-auto mb-4 shadow-glow">4</div>
+          <div class="w-20 h-20 rounded-2xl bg-brand-bg mx-auto mb-5 flex items-center justify-center border border-brand-soft">
+            <svg class="w-11 h-11 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+              <circle cx="16" cy="14.5" r="1.5"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Terima Bayaran</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Bayaran langsung masuk ke saldo akun dan siap dicairkan ke rekening atau e-wallet Anda.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. SECTION CTA PENUTUP ==================== -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+      <div class="bg-white rounded-[2.25rem] p-8 sm:p-12 shadow-soft border border-brand-soft">
+        <div class="w-16 h-16 rounded-2xl bg-brand-soft text-brand-primary flex items-center justify-center mx-auto mb-6">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">
+          Download App untuk Memulai Tugas
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-8">
+          Jangan tunda kesempatan mendapatkan penghasilan tambahan dari HP. Bergabung bersama ribuan member aktif lainnya sekarang!
+        </p>
+        <button type="button" onclick="openDownloadModal()" class="inline-flex items-center justify-center gap-3 bg-brand-primary hover:bg-brand-dark text-white text-base sm:text-lg font-bold px-9 py-4 rounded-full shadow-glow transition-all duration-200 hover:-translate-y-0.5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download App Sekarang
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="bg-brand-deep text-emerald-100 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-emerald-800/70">
+        <div class="md:col-span-5">
+          <a href="#beranda" class="inline-flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="6" width="28" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+                <rect x="29" y="10" width="10" height="3" rx="1.5" fill="#15803d"/>
+                <path d="M12 22C12 17.5817 15.5817 14 20 14H36L32 22H21V28H31L27 35H21V46L12 42V22Z" fill="#15803d"/>
+                <path d="M27 38L34 45L51 24C52 34 46 46 34 50L25 41L27 38Z" fill="#16a34a" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="font-extrabold text-xl text-white">Freelance App</span>
+          </a>
+          <p class="text-sm text-emerald-200/90 leading-relaxed max-w-sm">
+            Platform tugas online modern yang membantu Anda mendapatkan penghasilan tambahan secara fleksibel hanya dengan modal smartphone.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Navigasi</h4>
+          <ul class="grid grid-cols-2 gap-2.5 text-sm">
+            <li><a href="#beranda" class="hover:text-white transition">Beranda</a></li>
+            <li><a href="#tugas" class="hover:text-white transition">Tugas</a></li>
+            <li><a href="#invite" class="hover:text-white transition">Invite Teman</a></li>
+            <li><a href="#cara-kerja" class="hover:text-white transition">Cara Kerja</a></li>
+            <li><a href="javascript:void(0)" onclick="showToast('Pusat bantuan tersedia di dalam aplikasi.')" class="hover:text-white transition">Bantuan</a></li>
+            <li><a href="javascript:void(0)" onclick="showToast('Kebijakan Privasi: Data pengguna dilindungi.')" class="hover:text-white transition">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Mulai Sekarang</h4>
+          <button type="button" onclick="openDownloadModal()" class="w-full inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-emerald-500 text-white text-sm font-semibold px-5 py-3 rounded-2xl transition shadow-md">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center sm:flex sm:items-center sm:justify-between text-xs text-emerald-300/80">
+        <p>&copy; 2026 Freelance App. Hak cipta dilindungi.</p>
+        <p class="mt-2 sm:mt-0">Aman &bull; Mudah &bull; Terpercaya</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: MASUK / DAFTAR ==================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl border border-brand-soft relative">
+      <button type="button" onclick="closeModal('authModal')" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <h3 id="authTitle" class="text-2xl font-extrabold text-slate-900 mb-1">Masuk ke Akun</h3>
+      <p id="authSubtitle" class="text-sm text-slate-500 mb-6">Selamat datang kembali di Freelance App.</p>
+
+      <div class="grid grid-cols-2 bg-brand-bg p-1 rounded-2xl mb-6 border border-brand-soft">
+        <button id="tabLogin" type="button" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-sm font-bold bg-white text-brand-primary shadow-sm transition">Masuk</button>
+        <button id="tabRegister" type="button" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-sm font-semibold text-slate-500 hover:text-brand-deep transition">Daftar</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="nameField" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+          <input type="text" placeholder="Masukkan nama lengkap" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-soft outline-none text-sm transition" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nomor HP / Email</label>
+          <input type="text" required placeholder="0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-soft outline-none text-sm transition" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+          <input type="password" required placeholder="Minimal 6 karakter" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-soft outline-none text-sm transition" />
+        </div>
+        <button id="authSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-bold shadow-glow transition">
+          Masuk Sekarang
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DOWNLOAD APP ==================== -->
+  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl border border-brand-soft relative text-center">
+      <button type="button" onclick="closeModal('downloadModal')" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="w-16 h-16 rounded-2xl bg-brand-soft text-brand-primary flex items-center justify-center mx-auto mb-5">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>
+      <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Download Freelance App</h3>
+      <p class="text-sm text-slate-600 mb-6">Versi terbaru v2.4.0 (Android APK &bull; 18 MB). Aman, ringan, dan bebas iklan.</p>
+
+      <button type="button" onclick="startApkDownload()" class="w-full py-3.5 rounded-2xl bg-brand-primary hover:bg-brand-dark text-white font-bold shadow-glow flex items-center justify-center gap-2 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Unduh APK Sekarang
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DETAIL TUGAS ==================== -->
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl border border-brand-soft relative">
+      <button type="button" onclick="closeModal('taskModal')" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <span id="taskModalBadge" class="inline-block text-xs font-bold bg-brand-soft text-brand-dark px-3 py-1 rounded-full mb-3">Paket Tugas</span>
+      <h3 id="taskModalTitle" class="text-2xl font-extrabold text-slate-900 mb-1">1 Tugas</h3>
+      <p id="taskModalReward" class="text-3xl font-extrabold text-brand-primary mb-4">Rp 124.000</p>
+      <p id="taskModalDesc" class="text-sm text-slate-600 leading-relaxed mb-6">
+        Selesaikan tugas sesuai instruksi mudah di dalam aplikasi dan terima bayaran langsung ke saldo Anda.
+      </p>
+      <button type="button" onclick="closeModal('taskModal'); openDownloadModal();" class="w-full py-3.5 rounded-2xl bg-brand-primary hover:bg-brand-dark text-white font-bold shadow-glow transition">
+        Ambil Tugas di Aplikasi
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 border border-slate-700 whitespace-nowrap">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Berhasil!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const APP_REDIRECT_URL = "#download";
+
+    // Data 10 Kartu Daftar Bayaran
+    const taskPackages = [
+      { count: 1, reward: 'Rp 124.000', desc: 'Cocok untuk pemula mencoba tugas pertama langsung dari HP.' },
+      { count: 2, reward: 'Rp 280.000', desc: 'Selesaikan 2 tugas harian dengan panduan lengkap.' },
+      { count: 3, reward: 'Rp 420.000', desc: 'Target ringan harian dengan bayaran langsung masuk saldo.' },
+      { count: 4, reward: 'Rp 560.000', desc: 'Penghasilan stabil untuk aktivitas fleksibel dari rumah.' },
+      { count: 5, reward: 'Rp 700.000', badge: 'Populer', highlight: 'popular', desc: 'Pilihan favorit member aktif dengan hasil maksimal.' },
+      { count: 6, reward: 'Rp 840.000', desc: 'Tingkatkan pendapatan dengan bonus penyelesaian beruntun.' },
+      { count: 7, reward: 'Rp 980.000', desc: 'Hampir menyentuh satu juta hanya dalam satu rangkaian tugas.' },
+      { count: 8, reward: 'Rp 1.120.000', desc: 'Target unggulan bagi member yang ingin penghasilan ekstra.' },
+      { count: 9, reward: 'Rp 1.260.000', desc: 'Kombinasi tugas harian bernilai tinggi dan mudah dikerjakan.' },
+      { count: 10, reward: 'Rp 1.400.000', badge: 'Spesial', highlight: 'special', desc: 'Paket tugas tertinggi dengan total bayaran paling besar!' }
+    ];
+
+    // Render Kartu Bayaran
+    const pricingGrid = document.getElementById('pricingGrid');
+    taskPackages.forEach(item => {
+      const isPopular = item.highlight === 'popular';
+      const isSpecial = item.highlight === 'special';
+
+      const cardClasses = isSpecial
+        ? 'bg-gradient-to-br from-brand-primary to-brand-dark text-white border-brand-dark shadow-glow'
+        : isPopular
+        ? 'bg-white border-2 border-brand-primary shadow-soft'
+        : 'bg-white border border-brand-soft shadow-card hover:border-brand-primary/50';
+
+      const badgeHtml = item.badge
+        ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm ${
+            isSpecial ? 'bg-amber-300 text-amber-950' : 'bg-brand-primary text-white'
+          }">${item.badge}</span>`
+        : '';
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.onclick = () => openTaskModal(item);
+      card.className = `relative text-left rounded-3xl p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[128px] focus:outline-none ${cardClasses}`;
+      card.innerHTML = `
+        ${badgeHtml}
+        <div class="flex items-center justify-between w-full mb-3">
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full ${
+            isSpecial ? 'bg-white/20 text-white' : 'bg-brand-soft text-brand-deep'
+          }">${item.count} Tugas</span>
+          <svg class="w-4 h-4 ${isSpecial ? 'text-emerald-200' : 'text-brand-primary'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div>
+          <p class="text-[11px] font-medium mb-0.5 ${isSpecial ? 'text-emerald-100' : 'text-slate-500'}">Estimasi Bayaran</p>
+          <p class="text-lg sm:text-xl font-extrabold tracking-tight ${isSpecial ? 'text-white' : 'text-brand-primary'}">${item.reward}</p>
+        </div>
+      `;
+      pricingGrid.appendChild(card);
+    });
+
+    // Tab Invite Teman
+    function switchInviteTab(mode) {
+      const isShare = mode === 'share';
+      const tabShare = document.getElementById('inviteTabShare');
+      const tabClaim = document.getElementById('inviteTabClaim');
+      const panelShare = document.getElementById('invitePanelShare');
+      const panelClaim = document.getElementById('invitePanelClaim');
+
+      panelShare.classList.toggle('hidden', !isShare);
+      panelClaim.classList.toggle('hidden', isShare);
+
+      tabShare.className = isShare
+        ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-brand-primary text-white shadow-sm transition-all'
+        : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-brand-deep hover:bg-brand-soft/60 transition-all';
+
+      tabClaim.className = !isShare
+        ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-brand-primary text-white shadow-sm transition-all'
+        : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-brand-deep hover:bg-brand-soft/60 transition-all';
+    }
+
+    function copyReferralCode() {
+      const code = document.getElementById('myReferralCode').textContent.trim();
+      copyText(code, 'Kode berhasil disalin: ' + code);
+    }
+
+    function shareToWhatsApp() {
+      const code = document.getElementById('myReferralCode').textContent.trim();
+      const url = window.location.href.split('#')[0];
+      const text = `Yuk gabung di Freelance App! Masukkan kode undangan ${code} untuk dapat bonus Rp 300.000. Daftar di sini: ${url}`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }
+
+    // Submit Kode Undangan + Countdown Otomatis
+    let countdownTimer;
+    function submitInviteCode(e) {
+      e.preventDefault();
+      const input = document.getElementById('inviteCodeInput');
+      const errorEl = document.getElementById('claimCodeError');
+      const code = input.value.trim().toUpperCase();
+
+      if (code.length < 4) {
+        errorEl.textContent = 'Kode undangan minimal 4 karakter.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      errorEl.classList.add('hidden');
+      document.getElementById('claimCodeForm').classList.add('hidden');
+      document.getElementById('claimCodeSuccess').classList.remove('hidden');
+      showToast('Kode ' + code + ' berhasil diklaim!');
+
+      let seconds = 3;
+      const countdownEl = document.getElementById('redirectCountdown');
+      countdownEl.textContent = seconds;
+
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        seconds--;
+        countdownEl.textContent = seconds;
+        if (seconds <= 0) {
+          clearInterval(countdownTimer);
+          redirectToApp();
+        }
+      }, 1000);
+    }
+
+    function redirectToApp() {
+      if (APP_REDIRECT_URL === '#download' || !APP_REDIRECT_URL) {
+        openDownloadModal();
+      } else {
+        window.location.href = APP_REDIRECT_URL;
+      }
+    }
+
+    function startApkDownload() {
+      closeModal('downloadModal');
+      if (APP_REDIRECT_URL === '#download' || !APP_REDIRECT_URL) {
+        showToast('Memulai unduhan Freelance_App_v2.4.0.apk...');
+      } else {
+        showToast('Mengunduh aplikasi Freelance App...');
+        window.location.href = APP_REDIRECT_URL;
+      }
+    }
+
+    // Hamburger Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // Kontrol Modal
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    ['authModal', 'downloadModal', 'taskModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    function openDownloadModal() { openModal('downloadModal'); }
+
+    function openTaskModal(item) {
+      document.getElementById('taskModalBadge').textContent = item.badge || 'Tugas Harian';
+      document.getElementById('taskModalTitle').textContent = `${item.count} Tugas`;
+      document.getElementById('taskModalReward').textContent = item.reward;
+      document.getElementById('taskModalDesc').textContent = item.desc;
+      openModal('taskModal');
+    }
+
+    function openAuthModal(mode = 'login') {
+      switchAuthTab(mode);
+      openModal('authModal');
+    }
+    function switchAuthTab(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('authTitle').textContent = isLogin ? 'Masuk ke Akun' : 'Daftar Akun Baru';
+      document.getElementById('authSubtitle').textContent = isLogin
+        ? 'Selamat datang kembali di Freelance App.'
+        : 'Buat akun gratis dan mulai kerjakan tugas hari ini.';
+      document.getElementById('nameField').classList.toggle('hidden', isLogin);
+      document.getElementById('authSubmitBtn').textContent = isLogin ? 'Masuk Sekarang' : 'Daftar Gratis';
+
+      document.getElementById('tabLogin').className = isLogin
+        ? 'py-2 rounded-xl text-sm font-bold bg-white text-brand-primary shadow-sm transition'
+        : 'py-2 rounded-xl text-sm font-semibold text-slate-500 hover:text-brand-deep transition';
+      document.getElementById('tabRegister').className = !isLogin
+        ? 'py-2 rounded-xl text-sm font-bold bg-white text-brand-primary shadow-sm transition'
+        : 'py-2 rounded-xl text-sm font-semibold text-slate-500 hover:text-brand-deep transition';
+    }
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      closeModal('authModal');
+      showToast('Berhasil! (Simulasi login/daftar)');
+    }
+
+    // Helper Salin ke Clipboard
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Gagal menyalin, silakan salin manual.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Notifikasi Toast
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    // Animasi Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
